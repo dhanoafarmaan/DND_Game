@@ -1,4 +1,3 @@
-
 extends Node3D
 
 @export var columns: int = 10
