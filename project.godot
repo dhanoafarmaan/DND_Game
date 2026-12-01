@@ -14,6 +14,10 @@ config/name="DND_Game"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SelectionManager="*uid://be8pp84snm52c"
+
 [display]
 
 window/stretch/mode="canvas_items"
