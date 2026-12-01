@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dhfdnlrqve066"]
+
+[ext_resource type="Script" uid="uid://b5trsxjdp8ijg" path="res://src/scripts/grid/grid.gd" id="1_7me65"]
+[ext_resource type="PackedScene" uid="uid://uu5gxmm4iq7u" path="res://src/scenes/grid/square_tile.tscn" id="2_m2s1w"]
+
+[node name="Grid" type="Node3D" unique_id=1175295745]
+script = ExtResource("1_7me65")
+tile_scene = ExtResource("2_m2s1w")

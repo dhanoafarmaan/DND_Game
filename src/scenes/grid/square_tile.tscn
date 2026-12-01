@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://uu5gxmm4iq7u"]
+
+[ext_resource type="Script" uid="uid://tvvi060sojor" path="res://src/scripts/grid/square_tile.gd" id="1_ie242"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_kunxp"]
+size = Vector3(1, 0.1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kb2ft"]
+size = Vector3(1, 0.1, 1)
+
+[node name="SquareTile" type="StaticBody3D" unique_id=1641104385]
+script = ExtResource("1_ie242")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=427121297]
+mesh = SubResource("BoxMesh_kunxp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1912735888]
+shape = SubResource("BoxShape3D_kb2ft")
