@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SelectionManager="*uid://be8pp84snm52c"
+AStar="*uid://dhjjjqf68jnj2"
 
 [display]
 
