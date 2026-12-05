@@ -1,0 +1,76 @@
+extends Node
+	
+var astar: CustomAStar = CustomAStar.new()
+var grid_tiles: Dictionary = {} # Maps Vector2i coords -> Tile object
+var grid_to_id: Dictionary = {} # Maps Vector2i coords -> AStar integer ID
+var id_to_grid: Dictionary = {} # AStar integer ID -> Vector2i coords
+var neighbour_directions: Array[Vector2i] = [
+	Vector2i(-1, -1),
+	Vector2i(0, -1),
+	Vector2i(1, -1),
+	Vector2i(-1, 0),
+	Vector2i(1, 0),
+	Vector2i(-1, 1),
+	Vector2i(0, 1),
+	Vector2i(1, 1)
+]
+
+func register_tile(tile: StaticBody3D) -> void:
+	# 1. Grab the variable directly from the tile's script
+	var tile_coords: Vector2i = tile.coordinates
+	
+	# 2. Get a unique ID from AStar
+	var unique_id: int = astar.get_available_point_id()
+	
+	# 3. Add the tile's custom coords to AStar (cast to Vector2)
+	astar.add_point(unique_id, Vector2(tile_coords))
+	
+	# 4. Save references so you can look up the tile by its coords later
+	grid_tiles[tile_coords] = tile
+	grid_to_id[tile_coords] = unique_id
+	id_to_grid[unique_id] = tile_coords
+
+func connect_neighbours() -> void:
+	for tile_coords in grid_to_id:
+		var current_id: int = grid_to_id[tile_coords]
+
+		for direction in neighbour_directions:
+			var neighbour_coords: Vector2i = tile_coords + direction
+
+			if not grid_to_id.has(neighbour_coords):
+				continue
+
+			var neighbour_id: int = grid_to_id[neighbour_coords]
+
+			if not astar.are_points_connected(current_id, neighbour_id):
+				astar.connect_points(current_id, neighbour_id, true)
+
+func shortest_path(start_id: int, end_id: int) -> Array[Vector2i]:
+	var route: Array[Vector2i] = []
+
+	if not astar.has_point(start_id) or not astar.has_point(end_id):
+		return route
+
+	var path = astar.get_id_path(start_id, end_id)
+
+	if path.is_empty():
+		return route
+
+	for tile_id in path:
+		route.append(id_to_grid[tile_id])
+
+	return route
+	
+func calculate_path_cost(route: Array[Vector2i]) -> float:
+	var total_cost: float = 0.0
+
+	if route.is_empty():
+		return -1.0
+
+	for i in range(route.size() - 1):
+		var current_id: int = grid_to_id[route[i]]
+		var next_id: int = grid_to_id[route[i + 1]]
+
+		total_cost += astar.get_movement_cost(current_id, next_id)
+
+	return total_cost

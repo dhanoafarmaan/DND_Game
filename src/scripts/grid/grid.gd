@@ -25,3 +25,6 @@ func generate_grid() -> void:
 			)
 
 			add_child(tile)
+			AStar.register_tile(tile)
+	
+	AStar.connect_neighbours()
