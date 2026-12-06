@@ -73,6 +73,13 @@ func get_object_under_mouse() -> Node3D:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			var object: Node3D = get_object_under_mouse()
+
+			if selected_object is CharacterBody3D:
+				if object != null and object.is_in_group("selectable_tile"):
+					MovementManager.handle_destination_click(object)
+					return
+
 			handle_selection()
 
 
