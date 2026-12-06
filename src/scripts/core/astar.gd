@@ -74,3 +74,52 @@ func calculate_path_cost(route: Array[Vector2i]) -> float:
 		total_cost += astar.get_movement_cost(current_id, next_id)
 
 	return total_cost
+
+
+func get_reachable_tiles(start_id: int, max_cost: float) -> Array[Vector2i]:
+	var reachable_tiles: Array[Vector2i] = []
+
+	var distances: Dictionary = {start_id: 0.0}
+	var visited: Dictionary = {}
+
+	while true:
+		var current_id: int = -1
+		var current_cost: float = INF
+
+		# Find the unvisited point with the lowest known cost.
+		for point_id in distances:
+			if visited.has(point_id):
+				continue
+
+			if distances[point_id] < current_cost:
+				current_id = point_id
+				current_cost = distances[point_id]
+
+		# No more reachable points.
+		if current_id == -1:
+			break
+
+		# All remaining points are too expensive.
+		if current_cost > max_cost:
+			break
+
+		visited[current_id] = true
+		reachable_tiles.append(id_to_grid[current_id])
+
+		# Explore connected neighbours.
+		for neighbour_id in astar.get_point_connections(current_id):
+			if visited.has(neighbour_id):
+				continue
+
+			if astar.is_point_disabled(neighbour_id):
+				continue
+
+			var new_cost: float = current_cost + astar.get_movement_cost(current_id, neighbour_id)
+
+			if new_cost > max_cost:
+				continue
+
+			if not distances.has(neighbour_id) or new_cost < distances[neighbour_id]:
+				distances[neighbour_id] = new_cost
+
+	return reachable_tiles
