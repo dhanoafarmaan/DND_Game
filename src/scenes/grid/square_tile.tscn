@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://uu5gxmm4iq7u"]
 
 [ext_resource type="Script" uid="uid://tvvi060sojor" path="res://src/scripts/grid/square_tile.gd" id="1_ie242"]
+[ext_resource type="Resource" uid="uid://i5nflep146d7" path="res://src/resources/terrain/grass.tres" id="2_8e1xx"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_kunxp"]
 size = Vector3(1, 0.1, 1)
@@ -10,6 +11,7 @@ size = Vector3(1, 0.1, 1)
 
 [node name="SquareTile" type="StaticBody3D" unique_id=1641104385 groups=["selectable_tile"]]
 script = ExtResource("1_ie242")
+tile_type = ExtResource("2_8e1xx")
 metadata/_edit_group_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=427121297]

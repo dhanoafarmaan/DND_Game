@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TileType" format=3 uid="uid://cqksf2gsvlf0p"]
+
+[ext_resource type="Script" uid="uid://dfungnjumsuio" path="res://src/scripts/terrain/tile_type.gd" id="1_wbuq1"]
+
+[resource]
+script = ExtResource("1_wbuq1")
+tile_name = "Mountain"
+movement_cost = 0.0
+is_walkable = false
+metadata/_custom_type_script = "uid://dfungnjumsuio"

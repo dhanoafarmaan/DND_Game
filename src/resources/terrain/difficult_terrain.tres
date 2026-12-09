@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="TileType" format=3 uid="uid://wmoe3y2jaoxt"]
+
+[ext_resource type="Script" uid="uid://dfungnjumsuio" path="res://src/scripts/terrain/tile_type.gd" id="1_e7bxb"]
+
+[resource]
+script = ExtResource("1_e7bxb")
+tile_name = "Difficult Terrain"
+movement_cost = 10.0
+metadata/_custom_type_script = "uid://dfungnjumsuio"
