@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b4x2qoviwb1ac"]
+
+[ext_resource type="Script" uid="uid://dfeudhykohnds" path="res://src/scripts/core/main_menu.gd" id="1_qvjhp"]
+
+[node name="MainMenu" type="Control" unique_id=1239690207]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qvjhp")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1204616807]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1882896716]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="OpenGameButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1637079643]
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+text = "Open Main Game"
+
+[node name="OpenLevelLoaderButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=786597521]
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+text = "Open Level Loader"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/OpenGameButton" to="." method="_on_open_game_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/OpenLevelLoaderButton" to="." method="_on_open_level_loader_button_pressed"]

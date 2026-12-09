@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://y08y4acu67m"]
+
+[ext_resource type="Script" uid="uid://ddoacs3mtuoky" path="res://src/scripts/level_loader/level_grid.gd" id="1_c7y71"]
+[ext_resource type="Script" uid="uid://ddu1crv283ias" path="res://src/scripts/level_loader/level_loader.gd" id="1_dahn4"]
+[ext_resource type="PackedScene" uid="uid://uu5gxmm4iq7u" path="res://src/scenes/grid/square_tile.tscn" id="2_qjgdp"]
+
+[node name="LevelLoader" type="Node3D" unique_id=1134594994]
+script = ExtResource("1_dahn4")
+
+[node name="LevelGrid" type="Node3D" parent="." unique_id=139239961]
+script = ExtResource("1_c7y71")
+tile_scene = ExtResource("2_qjgdp")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1161027414]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 5, 12, 10)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1337018192]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
