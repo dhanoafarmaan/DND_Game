@@ -1,6 +1,8 @@
 
 extends StaticBody3D
 
+@export var tile_type: TileType
+
 @export var coordinates: Vector2i = Vector2i.ZERO
 
 @onready var mesh_instance: MeshInstance3D = $MeshInstance3D

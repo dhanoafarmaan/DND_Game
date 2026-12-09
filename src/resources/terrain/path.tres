@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TileType" format=3 uid="uid://c8h7gqs3t72ip"]
+
+[ext_resource type="Script" uid="uid://dfungnjumsuio" path="res://src/scripts/terrain/tile_type.gd" id="1_7wueo"]
+
+[resource]
+script = ExtResource("1_7wueo")
+tile_name = "Path"
+metadata/_custom_type_script = "uid://dfungnjumsuio"

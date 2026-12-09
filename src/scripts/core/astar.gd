@@ -25,6 +25,9 @@ func register_tile(tile: StaticBody3D) -> void:
 	# 3. Add the tile's custom coords to AStar (cast to Vector2)
 	astar.add_point(unique_id, Vector2(tile_coords))
 	
+	astar.set_tile_type(unique_id, tile.tile_type)
+	astar.set_point_disabled(unique_id, not tile.tile_type.is_walkable)
+	
 	# 4. Save references so you can look up the tile by its coords later
 	grid_tiles[tile_coords] = tile
 	grid_to_id[tile_coords] = unique_id
